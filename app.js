@@ -174,13 +174,14 @@ function measure() {
   const inner = W - 2 * parseFloat(getComputedStyle($('#hero')).paddingLeft);
   const t = $('#heroTitle');
   t.style.fontSize = '100px';
-  const size = Math.min(100 * inner / t.offsetWidth, mobile ? 999 : H * .52);
+  const size = Math.min(100 * inner / t.offsetWidth, H * (mobile ? .17 : .52));
   t.style.fontSize = size + 'px';
   nameEls.forEach(n => fit(n, W * .9, mobile ? H * (n.children.length > 1 ? .17 : .27) : H * .64));
   fit(endTitle, inner, H * .42);
   const st = pageTop($('#epices')), wd = $('#words');
   ND.layout = {
     W, H, mobile,
+    gap: [$('.hero__side').offsetTop + $('.hero__side').offsetHeight, $('.hero__band').offsetTop], // place libre pour les bocaux sur mobile
     words: pageTop(wd), wordsLen: wd.offsetHeight - H,
     stage: st, stageLen: $('#epices').offsetHeight - H,
     end: pageTop($('#end')), max: document.documentElement.scrollHeight - H,

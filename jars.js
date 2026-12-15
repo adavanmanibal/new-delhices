@@ -190,7 +190,7 @@
      x, y : fraction de l'écran depuis le centre. h : hauteur du bocal / hauteur d'écran. */
   const TAU = Math.PI * 2;
   const hero = i => ND.layout.mobile
-    ? { x: [-.27, .02, .29][i], y: [-.15, -.165, -.15][i], h: [.21, .24, .21][i], ry: [.35, 0, -.35][i], rx: .08, rz: [.08, 0, -.08][i] }
+    ? { x: [-.27, .02, .29][i], y: .5 - (ND.layout.gap[0] + ND.layout.gap[1]) / 2 / ND.layout.H - (i === 1 ? .01 : 0), h: [.21, .24, .21][i] * Math.min(1, (ND.layout.gap[1] - ND.layout.gap[0]) / ND.layout.H / .25), ry: [.35, 0, -.35][i], rx: .08, rz: [.08, 0, -.08][i] }
     : { x: [-.085, .095, .275][i], y: [-.15, -.135, -.15][i], h: [.37, .42, .37][i], ry: [.4, 0, -.4][i], rx: .06, rz: [.1, -.03, -.12][i] };
   const stage = (i, p) => {
     const d = i - p, m = ND.layout.mobile;
