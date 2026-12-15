@@ -9,8 +9,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ee4423'/%3E%3Cpath d='M16 5c6 6 6 16 0 22C10 21 10 11 16 5z' fill='%23fedb22'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Kalam:wght@700&family=Khand:wght@500;600;700&family=Medula+One&family=Yatra+One&display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Baloo+Thambi+2:wght@700&family=Kalam:wght@700&family=Khand:wght@500;600;700&family=Medula+One&display=swap">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <a class="skip" href="#boutique">Aller à la boutique</a>
@@ -47,20 +47,19 @@
         <span class="line" aria-hidden="true">NEW</span>
         <span class="line" aria-hidden="true">DELHICES</span>
       </h1>
-      <canvas id="grains" aria-hidden="true"></canvas>
       <div class="hero__side">
-        <p class="hero__hindi" lang="hi">गरम मसाला, <br>हल्दी, जीरा</p>
+        <p class="hero__tamil" lang="ta">கரம் மசாலா, <br>மஞ்சள், சீரகம்</p>
         <p>Trois épices indiennes, et vos plats de tous les jours changent de caractère.</p>
       </div>
       <div class="hero__band">
         <p>Garam masala, curcuma et cumin</p>
-        <a class="btn btn--full btn--lg" href="#epices" data-magnet>Découvrir les épices</a>
+        <a class="btn btn--full btn--lg" href="#epices">Découvrir les épices</a>
       </div>
     </section>
 
     <section class="words" id="words">
       <div class="words__pin">
-        <p class="words__text" id="wordsText">En hindi, garam masala veut dire « mélange chaud ». Rassurez-vous, ça réchauffe plus que ça ne pique : cannelle, cardamome, clou de girofle.</p>
+        <p class="words__text" id="wordsText">Garam masala veut dire « mélange chaud ». Rassurez-vous, ça réchauffe plus que ça ne pique : cannelle, cardamome, clou de girofle.</p>
       </div>
     </section>
 
@@ -73,20 +72,23 @@
     </section>
 
     <div class="marquee" id="marquee" aria-hidden="true">
-      <div class="marquee__track"><span>गरम मसाला</span><span>Garam masala</span><span>हल्दी</span><span>Curcuma</span><span>जीरा</span><span>Cumin</span></div>
+      <div class="marquee__track"><span lang="ta">கரம் மசாலா</span><span>Garam masala</span><span lang="ta">மஞ்சள்</span><span>Curcuma</span><span lang="ta">சீரகம்</span><span>Cumin</span></div>
     </div>
+
+    <section class="photo" aria-label="Nos épices en cuisine">
+      <img src="images/cuisine-trois-bocaux.jpg" width="1680" height="944" loading="lazy" alt="Les trois bocaux New Delhices, garam masala, curcuma et cumin, posés sur un plan de travail en bois dans une cuisine">
+    </section>
 
     <section class="shop" id="boutique">
       <div class="leaf" data-leaf="anise" data-speed=".2" style="right:-10%;top:-6%;width:44vw"></div>
-      <h2 class="display" data-rise>Trois bocaux</h2>
+      <h2 class="display">Trois bocaux</h2>
       <ul class="rows" id="rows"></ul>
-      <img class="peek" id="peek" alt="" aria-hidden="true">
     </section>
 
     <section class="kitchen" id="cuisine">
       <div class="leaf" data-leaf="umbel" data-speed=".22" style="left:-12%;top:20%;width:50vw;rotate:-20deg"></div>
       <div class="kitchen__left">
-        <h2 class="display" data-rise>On cuisine quoi ?</h2>
+        <h2 class="display">On cuisine quoi ?</h2>
         <p>Choisissez un plat, on vous donne les doses pour quatre personnes.</p>
         <div class="dishes" id="dishes" role="group" aria-label="Choisir un plat"></div>
       </div>
@@ -98,8 +100,8 @@
 
     <section class="end" id="end">
       <div class="leaf" data-leaf="fern" data-speed=".2" style="right:-4%;top:10%;width:46vw;rotate:24deg"></div>
-      <h2 class="end__title" id="endTitle" aria-label="À table !"></h2>
-      <a class="btn btn--full btn--lg" href="#boutique" data-magnet>Choisir mes épices</a>
+      <h2 class="end__title" id="endTitle">À TABLE!</h2>
+      <a class="btn btn--full btn--lg" href="#boutique">Choisir mes épices</a>
     </section>
   </main>
 
@@ -122,7 +124,7 @@
   </dialog>
   <p class="sr" id="live" aria-live="polite"></p>
 
-  <script src="app.js?v=8"></script>
-  <script src="jars.js?v=8"></script>
+  <script src="app.js?v=10"></script>
+  <script src="jars.js?v=10"></script>
 </body>
 </html>

@@ -100,7 +100,7 @@
       // Nom de l'épice
       if (p.label.length > 1) { wood(p.label[0], cx, 418, 640, 116, DARK, main); wood(p.label[1], cx, 562, 780, 116, DARK, main); }
       else wood(p.label[0], cx, 550, p.label[0].length < 6 ? 660 : 800, 216, DARK, main);
-      x.fillStyle = main; x.font = '76px "Yatra One"'; x.fillText(p.hindi, cx, 648);
+      x.fillStyle = main; x.font = '700 70px "Baloo Thambi 2"'; x.fillText(p.tamil, cx, 646);
       x.fillStyle = DARK; x.font = '700 54px Kalam'; x.fillText(script, cx, 728);
       const half = x.measureText(script).width / 2 + 26;
       x.strokeStyle = main; x.lineWidth = 8; x.lineCap = 'round';

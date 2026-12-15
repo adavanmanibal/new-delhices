@@ -8,7 +8,7 @@
   --cream: #ffefb0;
   --orange: #d9692a;
 
-  --display: "Medula One", "Yatra One", "Bebas Neue", Impact, sans-serif;
+  --display: "Medula One", "Baloo Thambi 2", "Bebas Neue", Impact, sans-serif;
   --text: "Khand", ui-sans-serif, system-ui, sans-serif;
 
   --frame: clamp(10px, 1.5vw, 22px);
@@ -149,10 +149,8 @@ button { font: inherit; color: inherit; }
 /* ---------- Accueil : composé comme la couverture ---------- */
 .hero { position: relative; height: 100svh; min-height: 600px; padding: calc(var(--frame) + 74px) var(--pad) 0; }
 .hero__title { position: relative; z-index: 1; display: flex; gap: .2em; width: max-content; color: var(--red); font: 400 24vw/.8 var(--display); letter-spacing: 0; }
-.grains-on .hero__title { color: transparent; }
-#grains { position: absolute; inset: 0; z-index: 1; pointer-events: none; width: 100%; height: 100%; }
 .hero__side { position: relative; z-index: 10; width: 25%; max-width: 330px; margin-top: 26px; font-size: 21px; line-height: 1.2; }
-.hero__hindi { font: 400 clamp(34px, 3.7vw, 58px)/1.12 "Yatra One", var(--display); color: var(--orange); margin-bottom: 14px; }
+.hero__tamil { font: 700 clamp(30px, 3vw, 46px)/1.15 "Baloo Thambi 2", var(--display); color: var(--orange); margin-bottom: 14px; }
 .hero__band {
   position: absolute; z-index: 10; inset: auto 0 0;
   padding: 18px var(--pad) calc(var(--frame) + 18px);
@@ -185,7 +183,7 @@ button { font: inherit; color: inherit; }
 .sheet__col { max-width: 330px; }
 .sheet__col > * { opacity: 0; translate: 0 26px; transition: opacity .3s, translate .4s; }
 .sheet.on .sheet__col > * { opacity: 1; translate: 0 0; transition: opacity .5s, translate .9s var(--out); transition-delay: calc(var(--i) * 70ms + 80ms); }
-.sheet__hindi { font: 400 42px/1.1 "Yatra One", var(--display); color: var(--name); margin-bottom: 8px; }
+.sheet__tamil { font: 700 36px/1.2 "Baloo Thambi 2", var(--display); color: var(--name); margin-bottom: 8px; }
 .sheet__desc { font-size: 21px; line-height: 1.2; }
 .sheet__notes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .sheet__notes li { background: var(--maroon); color: var(--yellow); border-radius: var(--pill); padding: 5px 13px 4px; font-size: 16px; line-height: 1.2; }
@@ -200,10 +198,12 @@ button { font: inherit; color: inherit; }
 .marquee__track span { padding-right: .45em; }
 .marquee__track span:nth-child(odd) { color: #ffb7d6; font-size: .72em; align-self: center; }
 
+/* ---------- Photo en cuisine ---------- */
+.photo { position: relative; z-index: 10; padding: 0 var(--frame); }
+.photo img { display: block; width: 100%; height: auto; max-height: 100svh; object-fit: cover; object-position: 50% 65%; }
+
 /* ---------- Titres ---------- */
 .display { position: relative; z-index: 10; color: var(--name); font: 400 clamp(96px, 18vw, 300px)/.8 var(--display); text-wrap: balance; }
-.display .ch, .end__title .ch { display: inline-block; transition: translate .5s var(--spring), scale .5s var(--spring); transform-origin: 50% 90%; }
-.display .w { display: inline-block; white-space: nowrap; }
 
 /* ---------- Boutique ---------- */
 .shop { position: relative; padding: clamp(90px, 10vw, 140px) 0 clamp(80px, 9vw, 120px); }
@@ -226,7 +226,6 @@ button { font: inherit; color: inherit; }
 }
 .row__name { color: var(--name); font: 400 clamp(60px, 10vw, 168px)/.86 var(--display); transition: translate .6s var(--out), color .25s; white-space: nowrap; }
 .row__meta { font-size: 20px; line-height: 1.2; }
-.row__img { display: none; }
 .row__buy { display: flex; align-items: center; gap: 20px; }
 .row__price { font: 400 48px/1 var(--display); min-width: 88px; text-align: right; }
 @media (hover: hover) {
@@ -237,12 +236,6 @@ button { font: inherit; color: inherit; }
   .row:hover .btn { background: var(--yellow); color: var(--maroon); border-color: transparent; }
   .row .btn:hover { color: var(--yellow) !important; }
 }
-.peek {
-  position: fixed; left: 0; top: 0; z-index: 20; height: min(34vh, 300px); width: auto;
-  pointer-events: none; opacity: 0; scale: .4;
-  transition: opacity .2s, scale .5s var(--spring);
-}
-.peek.on { opacity: 1; scale: 1; }
 
 /* ---------- Cuisine ---------- */
 .kitchen {
@@ -318,8 +311,8 @@ button { font: inherit; color: inherit; }
   .brand { font-size: 34px; margin-left: -8px; padding-inline: 12px; justify-self: start; }
   .hero__title { flex-direction: column; gap: .02em; }
   .hero__side { width: auto; max-width: none; margin-top: 14px; font-size: 19px; }
-  .hero__hindi { font-size: 28px; margin-bottom: 4px; }
-  .hero__hindi br { display: none; }
+  .hero__tamil { font-size: 28px; margin-bottom: 4px; }
+  .hero__tamil br { display: none; }
   .hero__band { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 14px; }
   .hero__band p { font-size: clamp(28px, 9.2vw, 64px); text-align: center; }
   .words__pin { align-items: flex-start; padding-top: 110px; }
@@ -329,7 +322,7 @@ button { font: inherit; color: inherit; }
   .stage__grab { top: 26%; height: 34%; }
   .sheet { flex-direction: column; align-items: stretch; gap: 12px; bottom: calc(var(--frame) + 66px); }
   .sheet__col { max-width: none; }
-  .sheet__hindi { font-size: 28px; margin-bottom: 4px; }
+  .sheet__tamil { font-size: 28px; margin-bottom: 4px; }
   .sheet__desc { font-size: 18px; }
   .sheet__notes { margin-top: 10px; }
   .sheet__col--buy { text-align: left; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 12px; }
@@ -338,12 +331,10 @@ button { font: inherit; color: inherit; }
   .sheet__size { margin: 0; }
   .stage__tabs { bottom: calc(var(--frame) + 14px); }
   .stage__tabs .btn { padding-inline: 14px; }
-  .row { grid-template-columns: 74px minmax(0, 1fr); gap: 4px 16px; }
-  .row__img { display: block; grid-row: 1 / 4; width: 74px; height: 130px; object-fit: contain; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .row__name { font-size: clamp(44px, 14vw, 100px); }
   .row__buy { justify-content: space-between; margin-top: 8px; }
   .row__price { text-align: left; font-size: 44px; }
-  .peek { display: none; }
   .kitchen { grid-template-columns: minmax(0, 1fr); }
   .dose { height: 320px; }
   .dose__name { font-size: 15px; padding: 4px 9px; left: 6px; bottom: 6px; }
