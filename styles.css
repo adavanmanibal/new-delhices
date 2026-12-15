@@ -149,6 +149,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Accueil : composé comme la couverture ---------- */
 .hero { position: relative; height: 100svh; min-height: 600px; padding: calc(var(--frame) + 74px) var(--pad) 0; }
 .hero__title { position: relative; z-index: 1; display: flex; gap: .2em; width: max-content; color: var(--red); font: 400 24vw/.8 var(--display); letter-spacing: 0; }
+.hero__title .line--ta { font: 700 .74em/1.08 "Baloo Thambi 2"; -webkit-text-stroke: 0; }
 .hero__side { position: relative; z-index: 10; width: 25%; max-width: 330px; margin-top: 26px; font-size: 21px; line-height: 1.2; }
 .hero__tamil { font: 700 clamp(30px, 3vw, 46px)/1.15 "Baloo Thambi 2", var(--display); color: var(--orange); margin-bottom: 14px; }
 .hero__band {

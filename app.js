@@ -1,4 +1,4 @@
-/* New Delhices : contenu, panier et effets de scroll.
+/* Suvaï : contenu, panier et effets de scroll.
    Les bocaux 3D sont dans jars.js. */
 
 /* ===== À personnaliser : produits, prix, textes ===== */

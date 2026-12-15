@@ -96,7 +96,7 @@
       // Bandeau de marque
       x.fillStyle = main; x.fillRect(cx - 400, 0, 800, 222);
       for (let i = 0; i < 10; i++) { x.beginPath(); x.arc(cx - 360 + i * 80, 222, 40, 0, Math.PI); x.fill(); }
-      wood('NEW', cx, 92, 190, 60, CREAM); wood('DELHICES', cx, 216, 700, 104, CREAM);
+      wood('SUVAÏ', cx, 148, 600, 120, CREAM); x.fillStyle = CREAM; x.font = '700 54px "Baloo Thambi 2"'; x.fillText('சுவை', cx, 206);
       // Nom de l'épice
       if (p.label.length > 1) { wood(p.label[0], cx, 418, 640, 116, DARK, main); wood(p.label[1], cx, 562, 780, 116, DARK, main); }
       else wood(p.label[0], cx, 550, p.label[0].length < 6 ? 660 : 800, 216, DARK, main);
