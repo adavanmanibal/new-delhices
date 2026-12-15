@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Delhices | Garam masala, curcuma et cumin</title>
+  <meta name="description" content="Trois épices indiennes en bocal : garam masala, curcuma et cumin.">
+  <meta name="theme-color" content="#e468a5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ee4423'/%3E%3Cpath d='M16 5c6 6 6 16 0 22C10 21 10 11 16 5z' fill='%23fedb22'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Kalam:wght@700&family=Khand:wght@500;600;700&family=Medula+One&family=Yatra+One&display=swap">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <a class="skip" href="#boutique">Aller à la boutique</a>
+
+  <div class="frame" aria-hidden="true"></div>
+
+  <!-- Calques fixes : noms géants, bocaux 3D, poussière d'épices -->
+  <div class="names" id="names" aria-hidden="true">
+    <div class="name name--gap"><span>GARAM</span><span>MASALA</span></div>
+    <div class="name"><span>CURCUMA</span></div>
+    <div class="name"><span>CUMIN</span></div>
+  </div>
+  <canvas id="jars" aria-hidden="true"></canvas>
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a class="btn" href="#epices">Épices</a>
+      <a class="btn nav__opt" href="#cuisine">En cuisine</a>
+      <a class="btn nav__opt" href="#boutique">Boutique</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="New Delhices, retour en haut">New Delhices</a>
+    <button class="btn nav__cart" id="cartOpen" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3.5 7h13l-1 10h-11zM7 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span>Panier</span><b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="leaf" data-leaf="fern" data-speed=".25" style="left:-6%;top:34%;width:44vw;rotate:-28deg"></div>
+      <div class="leaf" data-leaf="umbel" data-speed="-.18" style="right:-8%;top:4%;width:46vw;rotate:14deg"></div>
+      <h1 class="hero__title" id="heroTitle" aria-label="New Delhices">
+        <span class="line" aria-hidden="true">NEW</span>
+        <span class="line" aria-hidden="true">DELHICES</span>
+      </h1>
+      <canvas id="grains" aria-hidden="true"></canvas>
+      <div class="hero__side">
+        <p class="hero__hindi" lang="hi">गरम मसाला, <br>हल्दी, जीरा</p>
+        <p>Trois épices indiennes, et vos plats de tous les jours changent de caractère.</p>
+      </div>
+      <div class="hero__band">
+        <p>Garam masala, curcuma et cumin</p>
+        <a class="btn btn--full btn--lg" href="#epices" data-magnet>Découvrir les épices</a>
+      </div>
+    </section>
+
+    <section class="words" id="words">
+      <div class="words__pin">
+        <p class="words__text" id="wordsText">En hindi, garam masala veut dire « mélange chaud ». Rassurez-vous, ça réchauffe plus que ça ne pique : cannelle, cardamome, clou de girofle.</p>
+      </div>
+    </section>
+
+    <section class="stage" id="epices" aria-label="Les trois épices">
+      <div class="stage__pin">
+        <div class="stage__grab" id="grab"></div>
+        <div id="sheets"></div>
+        <div class="stage__tabs" id="tabs" role="group" aria-label="Choisir une épice"></div>
+      </div>
+    </section>
+
+    <div class="marquee" id="marquee" aria-hidden="true">
+      <div class="marquee__track"><span>गरम मसाला</span><span>Garam masala</span><span>हल्दी</span><span>Curcuma</span><span>जीरा</span><span>Cumin</span></div>
+    </div>
+
+    <section class="shop" id="boutique">
+      <div class="leaf" data-leaf="anise" data-speed=".2" style="right:-10%;top:-6%;width:44vw"></div>
+      <h2 class="display" data-rise>Trois bocaux</h2>
+      <ul class="rows" id="rows"></ul>
+      <img class="peek" id="peek" alt="" aria-hidden="true">
+    </section>
+
+    <section class="kitchen" id="cuisine">
+      <div class="leaf" data-leaf="umbel" data-speed=".22" style="left:-12%;top:20%;width:50vw;rotate:-20deg"></div>
+      <div class="kitchen__left">
+        <h2 class="display" data-rise>On cuisine quoi ?</h2>
+        <p>Choisissez un plat, on vous donne les doses pour quatre personnes.</p>
+        <div class="dishes" id="dishes" role="group" aria-label="Choisir un plat"></div>
+      </div>
+      <div class="kitchen__right">
+        <div class="doses" id="doses" aria-live="polite"></div>
+        <button class="btn btn--full btn--lg" id="addDish" type="button"></button>
+      </div>
+    </section>
+
+    <section class="end" id="end">
+      <div class="leaf" data-leaf="fern" data-speed=".2" style="right:-4%;top:10%;width:46vw;rotate:24deg"></div>
+      <h2 class="end__title" id="endTitle" aria-label="À table !"></h2>
+      <a class="btn btn--full btn--lg" href="#boutique" data-magnet>Choisir mes épices</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 New Delhices</p>
+    <nav aria-label="Pied de page">
+      <a href="#epices">Épices</a><a href="#boutique">Boutique</a><a href="#cuisine">En cuisine</a>
+    </nav>
+  </footer>
+
+  <dialog class="cart" id="cart" aria-labelledby="cartTitle">
+    <div class="cart__head">
+      <h2 id="cartTitle">Panier</h2>
+      <button class="btn btn--icon" id="cartClose" type="button" aria-label="Fermer le panier">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <ul class="cart__list" id="cartList"></ul>
+    <div class="cart__foot" id="cartFoot"></div>
+  </dialog>
+  <p class="sr" id="live" aria-live="polite"></p>
+
+  <script src="app.js?v=7"></script>
+  <script src="jars.js?v=7"></script>
+</body>
+</html>
